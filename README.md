@@ -126,3 +126,21 @@ print(sys.version.split()[0], IPython.__version__, pandas.__version__,
 ```
 
 Résultat attendu : `3.11.9 8.39.0 1.5.3 1.26.4 3.7.5 0.12.2`
+
+## Erratum de la présentation
+
+La présentation (`P2_02_support.pdf`, `.ppt` et `.pptx`) est conservée dans sa version d'origine, du 08/12/2021. Une relecture du notebook a depuis fait apparaître les erreurs ci-dessous. Le notebook et son export HTML sont corrigés : en cas de différence, ce sont eux qui font foi.
+
+| Diapo | Ce qui est écrit ou affiché | Correction |
+|---|---|---|
+| 8 | `EdStatsSeries.csv` : aucune valeur manquante | 71,72 % de valeurs manquantes, dont 6 colonnes entièrement vides |
+| 10 | 241 zones géographiques, dont 113 pays | 242 zones dans `EdStatsData.csv`, 217 après retrait des regroupements (régions, niveaux de revenu), puis 165 pays dans la sélection finale |
+| 10 | Années de 1970 à 2050, prédites à partir de 2015 | Années de 1970 à 2100 : données jusqu'en 2017, projections à partir de 2020 |
+| 21 | L'Indonésie est citée en Asie du Sud | Elle est classée dans la région Asie de l'Est et Pacifique |
+| 33 | Le graphique du ratio élèves/professeur montre les pays qui dépensent le plus pour l'éducation (Cuba, Lesotho, Timor-Leste, São Tomé-et-Principe, Botswana) | Les pays aux ratios les plus bas en 2010 sont l'Arménie, l'Azerbaïdjan, les Bermudes, la Géorgie et le Portugal (secondaire), Cuba, le Luxembourg, les Maldives, les Seychelles et les Tonga (tertiaire) |
+| 34 | Même erreur pour le taux de scolarisation, avec la conclusion « petits pays et assez pauvre » | Les taux les plus élevés en 2010 sont ceux de l'Australie, du Danemark, de l'Espagne, de l'Irlande et des Pays-Bas (secondaire), de la Corée, de Cuba, des États-Unis, de la Finlande et de la Grèce (tertiaire). La conclusion ne s'applique donc pas |
+| 35 | Population des 15-24 ans stable au Pakistan et aux États-Unis | Entre 2000 et 2013 : +39 % au Pakistan et +15 % aux États-Unis, avec une stabilisation à partir de 2010 environ |
+
+Précision sur la diapo 28 : les cinq pays choisis pour leur PIB par habitant sont les premiers du classement de 2010, sans les Bermudes (2e), non retenues.
+
+Les pays recommandés en conclusion ne changent pas : ils reposent sur la population des 15-24 ans et le PIB par habitant, pas sur les graphiques des diapos 33 et 34.
