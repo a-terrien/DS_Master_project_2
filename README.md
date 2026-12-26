@@ -24,7 +24,6 @@ Les versions comptent :
 
 - **Python** : 3.11.5 au minimum, et pas 3.12 ou plus, car pandas 1.5.3 n'y est pas disponible.
 - **pandas** : le notebook utilise des appels supprimés à partir de pandas 2.
-- **ipython** : les versions 9 récentes refusent la cellule « Variables communes entres les bases de données », dont les lignes commencent par `...`.
 
 ### 1. Récupérer le projet
 

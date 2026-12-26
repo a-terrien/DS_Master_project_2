@@ -2,8 +2,6 @@
 # Python 3.11.9 (3.11.5 minimum, 3.12 et plus non compatibles avec pandas 1.5.3)
 # Installation : voir README.md
 #
-# ipython reste en version 8 : les versions 9 recentes refusent la cellule
-# "Variables communes entres les bases de donnees", dont les lignes commencent par "...".
 
 # --- Bibliotheques utilisees par le notebook
 matplotlib==3.7.5
