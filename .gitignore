@@ -159,5 +159,5 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-# Données décompressées (326 Mo, au-delà de la limite de GitHub)
-data/EdStatsData.csv
+# Données décompressées depuis data/Projet+Python_Dataset_Edstats_csv.zip
+data/*.csv

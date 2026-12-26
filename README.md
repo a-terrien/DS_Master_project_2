@@ -28,33 +28,47 @@ Les versions comptent :
 
 ### 1. Récupérer le projet
 
-Il faut [Git](https://git-scm.com/downloads) et [Git LFS](https://git-lfs.com), car `data/EdStatsFootNote.csv` est stocké avec LFS.
+Avec [Git](https://git-scm.com/downloads) :
 
 ```
-git lfs install
 git clone https://github.com/a-terrien/DS_Master_project_2.git
 cd DS_Master_project_2
 ```
 
-Évitez le bouton « Download ZIP » de GitHub : il peut fournir un simple pointeur à la place du fichier LFS.
+Sans Git : bouton **Code > Download ZIP** sur la page GitHub du projet, puis décompressez le fichier téléchargé et ouvrez un terminal dans le dossier obtenu.
 
 ### 2. Décompresser les données
 
-Décompressez `data/EdStatsData.csv.zip` dans le dossier `data`. Le fichier obtenu, `data/EdStatsData.csv`, pèse environ 326 Mo.
+Les cinq fichiers de données sont dans un seul zip, `data/Projet+Python_Dataset_Edstats_csv.zip`. Décompressez-le directement dans le dossier `data`.
 
 macOS ou Linux :
 
 ```bash
-unzip data/EdStatsData.csv.zip -d data
+unzip "data/Projet+Python_Dataset_Edstats_csv.zip" -d data
 ```
 
 Windows (PowerShell) :
 
 ```powershell
-Expand-Archive data\EdStatsData.csv.zip -DestinationPath data
+Expand-Archive "data\Projet+Python_Dataset_Edstats_csv.zip" -DestinationPath data
 ```
 
-Ne l'ajoutez pas à un commit : GitHub refuse les fichiers de plus de 100 Mo.
+Vous devez obtenir ceci :
+
+```
+DS_Master_project_2/
+├── P2_01_notebook.ipynb
+├── requirements.txt
+└── data/
+    ├── Projet+Python_Dataset_Edstats_csv.zip
+    ├── EdStatsCountry.csv
+    ├── EdStatsCountry-Series.csv
+    ├── EdStatsData.csv
+    ├── EdStatsFootNote.csv
+    └── EdStatsSeries.csv
+```
+
+Les fichiers CSV doivent être directement dans `data/`, pas dans un sous-dossier, et garder leur nom : c'est là que le notebook les lit. Ils occupent environ 370 Mo et sont exclus de Git, car `EdStatsData.csv` dépasse la limite de 100 Mo de GitHub.
 
 ### 3. Installer l'environnement et lancer Jupyter
 
@@ -90,6 +104,17 @@ docker run --rm -it -p 127.0.0.1:8888:8888 -v "${PWD}:/projet" projet2
 ```
 
 Ouvrez ensuite l'adresse affichée dans le terminal qui commence par `http://127.0.0.1:8888/lab?token=`. Le dossier du projet est partagé avec le conteneur : vos modifications sont donc conservées. Si le noyau s'arrête pendant l'exécution, augmentez la mémoire allouée à Docker dans ses réglages.
+
+#### Utiliser VS Code à la place de JupyterLab
+
+1. Suivez l'option A ou B, sans la dernière commande (celle qui lance `jupyterlab`).
+2. Dans VS Code, installez les extensions **Python** et **Jupyter** de Microsoft.
+3. Ouvrez le dossier `DS_Master_project_2` lui-même (**File > Open Folder**), et non un dossier parent : VS Code peut ne pas détecter un environnement placé dans un sous-dossier.
+4. Ouvrez `P2_01_notebook.ipynb`, puis cliquez sur le nom du noyau (ou **Select Kernel**) en haut à droite.
+5. Choisissez **Python Environments**, puis `.venv` (Python 3.11.9).
+6. Cliquez sur **Run All**.
+
+Si `.venv` n'apparaît pas, ouvrez la palette de commandes (`Ctrl+Shift+P`, ou `Cmd+Shift+P` sur Mac), lancez **Developer: Reload Window**, puis recommencez à l'étape 4.
 
 ### Vérifier l'environnement
 
